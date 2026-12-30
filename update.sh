@@ -1,31 +1,20 @@
 #!/usr/bin/env bash
-# Script de actualización v1.0.1 ejecutado remotamente por huron-update
-
+# Script de actualización v1.0.2 para Hurón OSINT
 set -e
-
-log_info()    { echo -e "\e[34m[INFO]\e[0m $1"; }
-log_success() { echo -e "\e[32m[OK]\e[0m $1"; }
-
-log_info "Aplicando actualización v1.0.1: Añadiendo opción huron-update al terminal de bienvenida..."
-
-# Modificar /usr/local/bin/huron-welcome para incluir huron-update
+log\_info() { echo -e "\\e[34m[INFO]\\e[0m $1"; }
+log\_success() { echo -e "\\e[32m[OK]\\e[0m $1"; }
+log\_info "Aplicando actualización: Añadiendo huron-update al terminal de bienvenida..."
+# Modificar /usr/local/bin/huron-welcome incluyendo los códigos de color
 if [ -f /usr/local/bin/huron-welcome ]; then
-    python3 -c "
-import sys
+    python3 -c " 
+    welcome\_path = '/usr/local/bin/huron-welcome' with open(welcome\_path, 'r', encoding='utf-8') as f: content = f.read()
 
-welcome_path = '/usr/local/bin/huron-welcome'
-with open(welcome_path, 'r', encoding='utf-8') as f:
-    content = f.read()
+target = '\\${GREEN}apikeys\\${NC} → Configuración Shodan/Hunter/VT' 
+replacement = '\\${GREEN}huron-update\\${NC} → Actualizar Distro desde GitHub' 
 
-# Si no tiene ya huron-update
-if 'huron-update' not in content:
-    target_str = 'apikeys'
-    replacement_str = 'huron-update'
-    content = content.replace('apikeys      → Configuración Shodan/Hunter/VT', 'huron-update  → Actualizar Distro desde GitHub')
-    with open(welcome_path, 'w', encoding='utf-8') as f:
-        f.write(content)
-" 2>/dev/null || true
-    log_success "Pantalla de bienvenida (/usr/local/bin/huron-welcome) actualizada."
+if target in content: 
+    content = content.replace(target, replacement) with open(welcome\_path, 'w', encoding='utf-8') as f: 
+        f.write(content) " 2&gt;/dev/null || true 
+            log\_success "Pantalla de bienvenida (/usr/local/bin/huron-welcome) actualizada correctamente."
 fi
-
-log_success "¡Actualización v1.0.1 completada con éxito!"
+log\_success "¡Actualización completada con éxito!"
