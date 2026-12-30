@@ -1,2 +1,2 @@
 - Añadida la opción de actualización (huron-update) al terminal de bienvenida.
-- Optimización del dashboard de inicio OSINT.
+- Optimización del dashboard de inicio.
